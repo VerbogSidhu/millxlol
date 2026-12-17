@@ -9,7 +9,6 @@
   --rule:   #2a2a2f;
 
   --pop-red:    #cc0000;   /* YouTube chip (deeper brand red) */
-  --pop-red--logo: #ff0000; /* YouTube logo glyph only */
   --accent:     #d97742;   /* name italic */
 
   --sans:  "Sora", system-ui, sans-serif;
@@ -108,89 +107,6 @@ body {
   max-width: 40ch;
   color: var(--ink-2);
 }
-
-/* socials: horizontal button pair ────────── */
-.socials {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 18px);
-  animation: rise .6s var(--ease) .08s both;
-  width: 100%;
-}
-.soc {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(12px, 1.4vw, 16px);
-  padding: clamp(12px, 1.5vw, 15px) clamp(16px, 2vw, 22px);
-  border-radius: 14px;
-  text-decoration: none;
-  background: var(--bg-2);
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  isolation: isolate;
-  transition: transform .25s var(--ease), box-shadow .3s var(--ease), border-color .25s var(--ease);
-}
-.soc__disc {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(40px, 4.6vw, 46px);
-  height: clamp(40px, 4.6vw, 46px);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  transition: transform .25s var(--ease);
-}
-/* let each SVG render its own true brand colours on the dark disc */
-
-.soc__body { display: grid; align-content: center; text-align: left; }
-.soc__name {
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: clamp(16px, 2vw, 19px);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-.soc__url {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-3);
-  margin-top: 3px;
-}
-.soc__arrow {
-  font-size: 18px;
-  font-weight: 500;
-  align-self: center;
-  color: var(--ink-3);
-  transition: transform .3s var(--ease), color .25s var(--ease);
-}
-.soc:hover,
-.soc:focus-visible {
-  transform: translateY(-3px);
-  outline: none;
-}
-.soc--yt:hover,
-.soc--yt:focus-visible {
-  border-color: var(--pop-red--logo);
-  box-shadow: 0 10px 30px -12px rgba(255, 0, 0, .55);
-}
-.soc--yt:hover .soc__arrow,
-.soc--yt:focus-visible .soc__arrow { color: var(--pop-red--logo); transform: translate(3px, -3px); }
-.soc--yt:hover .soc__disc,
-.soc--yt:focus-visible .soc__disc { transform: scale(1.08); }
-
-.soc--tw:hover,
-.soc--tw:focus-visible {
-  border-color: #1DA1F2;
-  box-shadow: 0 10px 30px -12px rgba(29, 161, 242, .55);
-}
-.soc--tw:hover .soc__arrow,
-.soc--tw:focus-visible .soc__arrow { color: #1DA1F2; transform: translate(3px, -3px); }
-.soc--tw:hover .soc__disc,
-.soc--tw:focus-visible .soc__disc { transform: scale(1.08); }
 
 /* quote ticker ────────────────────────────── */
 .ticker {
@@ -323,11 +239,6 @@ body.is-looping .ticker__by { color: #fff; }
   }
   .me__name { font-size: clamp(32px, 9vw, 48px); }
   .me__bio { font-size: clamp(15px, 4.2vw, 18px); max-width: 100%; }
-
-  /* stack the social buttons, full width, URL truncates if needed */
-  .socials { flex-direction: column; align-items: stretch; gap: 12px; }
-  .soc { width: 100%; }
-  .soc__url { font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* ticker: shrink text, wrap long quotes, keep it readable */
   .ticker {
