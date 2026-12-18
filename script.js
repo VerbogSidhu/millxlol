@@ -219,7 +219,21 @@
     return a;
   }
 
-  var order = shuffle(QUOTES.slice());
+  var sortMode = "shuffle";
+
+  function buildOrder(mode) {
+    var arr = QUOTES.slice();
+    if (mode === "author") {
+      arr.sort(function (a, b) {
+        return a.by.toLowerCase().localeCompare(b.by.toLowerCase());
+      });
+    } else {
+      shuffle(arr);
+    }
+    return arr;
+  }
+
+  var order = buildOrder(sortMode);
   var idx = 0;
   var timer = null;
   var INTERVAL = 10000;
@@ -261,9 +275,29 @@
   function skip() { next(true); restart(); }
   if (roll) roll.parentElement.addEventListener("click", skip);
   document.addEventListener("keydown", function (e) {
-    if (e.target && e.target.tagName === "A") return;
+    if (e.target && (e.target.tagName === "A" || e.target.tagName === "BUTTON")) return;
     if (e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); skip(); }
   });
+
+  var sortBtn = document.getElementById("quote-sort");
+  var SORT_LABELS = {
+    shuffle: ["⇄", "shuffle"],
+    author: ["⇅", "by author"]
+  };
+  if (sortBtn) {
+    sortBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      sortMode = sortMode === "author" ? "shuffle" : "author";
+      order = buildOrder(sortMode);
+      idx = 0;
+      var l = SORT_LABELS[sortMode];
+      sortBtn.querySelector(".ticker__sort-glyph").textContent = l[0];
+      sortBtn.querySelector(".ticker__sort-label").textContent = l[1];
+      sortBtn.setAttribute("aria-pressed", sortMode === "author" ? "true" : "false");
+      render(true);
+      restart();
+    });
+  }
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } }
