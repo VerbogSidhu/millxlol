@@ -206,6 +206,9 @@
     { text: "I can't believe they made it a feature so you can't shoot protesters", by: "Mountable" },
     { text: "heya! im mountable :3 im kind of quirky but i hope we can be friends!", by: "Mountable" },
     { text: "I wish I had orange chicken from panda express", by: "Ssammyk" },
+    { text: "there is no perfect 10 in the world", by: "Slash" },
+    { text: "you're a poop eating freak.", by: "Noko" },
+    { text: "If my burger king played this I'd shoot it up", by: "Mountable" },
   ];
 
   function shuffle(a) {
