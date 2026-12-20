@@ -209,6 +209,12 @@
     { text: "there is no perfect 10 in the world", by: "Slash" },
     { text: "you're a poop eating freak.", by: "Noko" },
     { text: "If my burger king played this I'd shoot it up", by: "Mountable" },
+    { text: "what are 3d circles called", by: "Mountable" },
+    { text: "Am I a teenage girl", by: "Mountable" },
+    { text: "to make a game for pedophiles you need to be one.", by: "Noko" },
+    { text: "Por favor dumbass? Como estas retard?", by: "Mountable" },
+    { text: "Deadass I'm gonna munt your fucking head in", by: "Mountable" },
+    { text: "If you don't kill yourself soon I'm gonna be real angry", by: "Mountable" },
   ];
 
   function shuffle(a) {
